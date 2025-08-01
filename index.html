@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <title>For my love</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Courier+Prime&family=Pacifico&display=swap');
+
+    /* Reset some default */
+    body, h1, ul, li, nav {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(135deg, #b0a8f7 0%, #e0b0ff 100%); /* gradient pastel */
+      font-family: 'Courier Prime', monospace;
+      color: #3a2b53;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1.5rem 4rem;
+      box-sizing: border-box;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3rem;
+      padding: 1rem 0;
+      position: relative;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #7e71b7, transparent);
+    }
+
+    header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3.5rem;
+      user-select: none;
+      color: #4a3d7a;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      margin-right: 2rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2.5rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      list-style: none;
+      user-select: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #3a2b53;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: #7e71b7;
+      transition: width 0.3s ease;
+    }
+    
+    nav a:hover::after,
+    nav a:focus::after {
+      width: 100%;
+    }
+    
+    nav a:hover,
+    nav a:focus {
+      color: #7e71b7;
+      outline: none;
+    }
+
+    main {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin-top: 1rem;
+    }
+
+    .polaroid {
+      background: white;
+      box-shadow:
+        3px 4px 12px rgba(0,0,0,0.15),
+        inset 0 0 8px rgba(0,0,0,0.1);
+      border-radius: 8px;
+      padding: 1.2rem 1.2rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .polaroid::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 100%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .polaroid:hover::before {
+      opacity: 1;
+    }
+
+    .polaroid:hover {
+      transform: translateY(-8px) rotate(1deg);
+      box-shadow:
+        6px 8px 20px rgba(0,0,0,0.25),
+        inset 0 0 12px rgba(0,0,0,0.15);
+    }
+
+    .polaroid img {
+      max-width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      background-color: #f2f2f2;
+      aspect-ratio: 9 / 12;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    .polaroid:hover img {
+      transform: scale(1.02);
+    }
+
+    .date {
+      font-family: 'Courier Prime', monospace;
+      font-size: 1.1rem;
+      color: #3a2b53;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    /* Reproductor de música */
+    .music-player {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50px;
+      padding: 10px 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 100;
+      border: 1px solid rgba(126, 113, 183, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .music-player:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .music-btn {
+      background: #7e71b7;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .music-btn:hover {
+      background: #5a4b8b;
+      transform: scale(1.05);
+    }
+
+    .music-btn i {
+      font-size: 18px;
+    }
+
+    .song-info {
+      margin-left: 5px;
+      max-width: 200px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-title {
+      font-weight: bold;
+      color: #4a3d7a;
+      font-size: 0.9rem;
+    }
+
+    .song-artist {
+      font-size: 0.8rem;
+      color: #7e71b7;
+    }
+
+    footer {
+      margin-top: 4rem;
+      text-align: center;
+      color: #4a3d7a;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+      }
+      
+      header h1 {
+        margin-right: 0;
+        font-size: 3rem;
+      }
+      
+      nav ul {
+        gap: 1.5rem;
+      }
+
+      .music-player {
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        justify-content: center;
+        border-radius: 30px;
+      }
+
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 2.5rem;
+      }
+
+      nav ul {
+        gap: 1rem;
+        font-size: 1.1rem;
+      }
+      
+      main {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      
+      body {
+        padding: 1.5rem 1rem 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>I 😺 you</h1>
+      <nav>
+        <ul>
+          <li><a href="#" tabindex="0">Home</a></li>
+          <li><a href="thoughts.html" tabindex="0">Thoughts</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <article class="polaroid" aria-label="Cat photo taken on February 14, 2024">
+        <img 
+          src="July12,2025.jpg" 
+          alt="Tabby cat with closed eyes and a content smile on a blurred warm brown background"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        />
+        <time class="date" datetime="2024-02-14">July 12, 2025</time>
+      </article>
+
+      <article class="polaroid" aria-label="Cat photo taken on January 22, 2024">
+        <img 
+          src="July3,2025.jpg" 
+          alt="Orange cat with alert eyes sitting on a white bed with soft natural light"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        />
+        <time class="date" datetime="2024-01-22">July 3, 2025</time>
+      </article>
+
+      <article class="polaroid" aria-label="Cat photo taken on an unknown date">
+        <img 
+          src="June18,2025.jpg" 
+          alt="Gray cat with amber eyes resting calmly on a gray fabric couch"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        />
+        <time class="date" datetime="2024-01-01">June 18, 2025</time>
+      </article>
+
+      <article class="polaroid" aria-label="Cat photo taken on an unknown date">
+        <img 
+          src="June10,2025.jpg" 
+          alt="Black and white cat with green eyes looking directly into the camera with a blurred natural background"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        />
+        <time class="date" datetime="2024-01-01">June 10, 2025</time>
+      </article>
+      
+      <article class="polaroid" aria-label="Cat photo taken on March 5, 2024">
+        <img 
+          src="June4,2025.jpg" 
+          alt="Small kitten sleeping curled up on a soft blanket"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        />
+        <time class="date" datetime="2024-03-05">June 4, 2025</time>
+      </article>
+      
+      <article class="polaroid" aria-label="Cat photo taken on April 12, 2024">
+        <img 
+          src="March21,2025.jpg" 
+          alt="Cat playing with a ball of yarn in sunlight"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        />
+        <time class="date" datetime="2024-04-12">March 21, 2025</time>
+      </article>
+    </main>
+    
+    <footer>
+      <p></p>
+    </footer>
+  </div>
+
+    <!-- Reproductor de música -->
+  <div class="music-player">
+    <div class="music-controls">
+      <button class="music-btn" id="playBtn">
+        <i class="fas fa-play"></i>
+      </button>
+    </div>
+    <div class="song-info">
+      <div class="song-title">Play me!</div>
+      <div class="song-artist"></div>
+    </div>
+    <audio id="bgMusic" loop>
+      
+      <source src="EsPorTi.mp3" type="audio/mpeg">
+      Tu navegador no soporta el elemento de audio.
+    </audio>
+  </div>
+
+  <script>
+    
+    const playBtn = document.getElementById('playBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    let isPlaying = false;
+
+    
+    function togglePlay() {
+      if (isPlaying) {
+        bgMusic.pause();
+        playBtn.innerHTML = '<i class="fas fa-play"></i>';
+      } else {
+        bgMusic.play();
+        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+      }
+      isPlaying = !isPlaying;
+    }
+
+    
+    playBtn.addEventListener('click', togglePlay);
+
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      
+    });
+  </script>
+
+</body>
+</html>

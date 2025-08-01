@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>I meow you - Thoughts</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Pacifico&display=swap');
+
+    /* Reset y estilos base */
+    body, h1, h2, ul, li, nav, p, blockquote {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f0e6ff 0%, #d9c7ff 100%);
+      font-family: 'Courier Prime', monospace;
+      color: #3a2b53;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1.5rem 4rem;
+      box-sizing: border-box;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Decoración de girasoles */
+    .sunflower {
+      position: absolute;
+      opacity: 0.15;
+      z-index: 0;
+      width: 150px;
+      height: auto;
+      filter: drop-shadow(0 0 5px rgba(126, 113, 183, 0.5));
+    }
+
+    .sunflower-1 {
+      top: 5%;
+      left: 5%;
+      transform: rotate(-15deg);
+    }
+
+    .sunflower-2 {
+      bottom: 10%;
+      right: 5%;
+      transform: rotate(25deg);
+      width: 180px;
+    }
+
+    .sunflower-3 {
+      top: 30%;
+      right: 10%;
+      transform: rotate(10deg);
+      width: 100px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Encabezado */
+    header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3rem;
+      padding: 1rem 0;
+      position: relative;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #7e71b7, transparent);
+    }
+
+    header h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3.5rem;
+      user-select: none;
+      color: #4a3d7a;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      margin-right: 2rem;
+    }
+
+    /* Navegación */
+    nav ul {
+      display: flex;
+      gap: 2.5rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+      list-style: none;
+      user-select: none;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #3a2b53;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: #7e71b7;
+      transition: width 0.3s ease;
+    }
+    
+    nav a:hover::after,
+    nav a:focus::after {
+      width: 100%;
+    }
+    
+    nav a:hover,
+    nav a:focus {
+      color: #7e71b7;
+      outline: none;
+    }
+
+    /* Contenido principal */
+    main {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .thoughts-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .thoughts-header h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.5rem;
+      color: #5a4b8b;
+      margin-bottom: 1rem;
+    }
+
+    .thoughts-header p {
+      font-style: italic;
+      color: #6d5b9a;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Tarjetas de poemas */
+    .poem-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(5px);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .poem-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    }
+
+    .poem-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(176, 168, 247, 0.1) 0%, rgba(224, 176, 255, 0.05) 100%);
+      z-index: -1;
+    }
+
+    .poem-card h3 {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.8rem;
+      color: #5a4b8b;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .poem-content {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #3a2b53;
+      white-space: pre-line;
+      text-align: center;
+    }
+
+    .poem-meta {
+      margin-top: 1.5rem;
+      font-style: italic;
+      text-align: right;
+      color: #7e71b7;
+      font-size: 0.9rem;
+    }
+
+    /* Reproductor de música */
+    .music-player {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50px;
+      padding: 10px 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 100;
+      border: 1px solid rgba(126, 113, 183, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .music-player:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .music-btn {
+      background: #7e71b7;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .music-btn:hover {
+      background: #5a4b8b;
+      transform: scale(1.05);
+    }
+
+    .music-btn i {
+      font-size: 18px;
+    }
+
+    .song-info {
+      margin-left: 5px;
+      max-width: 200px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-title {
+      font-weight: bold;
+      color: #4a3d7a;
+      font-size: 0.9rem;
+    }
+
+    .song-artist {
+      font-size: 0.8rem;
+      color: #7e71b7;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 4rem;
+      text-align: center;
+      color: #4a3d7a;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+      }
+      
+      header h1 {
+        margin-right: 0;
+        font-size: 3rem;
+      }
+      
+      nav ul {
+        gap: 1.5rem;
+      }
+
+      .music-player {
+        bottom: 10px;
+        right: 10px;
+        left: 10px;
+        justify-content: center;
+        border-radius: 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header h1 {
+        font-size: 2.5rem;
+      }
+
+      nav ul {
+        gap: 1rem;
+        font-size: 1.1rem;
+      }
+      
+      .poem-card {
+        padding: 1.5rem;
+      }
+      
+      body {
+        padding: 1.5rem 1rem 3rem;
+      }
+
+      .music-player {
+        padding: 8px 12px;
+      }
+
+      .music-btn {
+        width: 35px;
+        height: 35px;
+      }
+    }
+  </style>
+  <!-- Iconos de Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <!-- Decoración de girasoles -->
+  <img class="sunflower sunflower-1" src="one.png" alt="Decoración de girasol">
+  <img class="sunflower sunflower-2" src="two.png" alt="Decoración de girasol">
+  <img class="sunflower sunflower-3" src="three.png" alt="Decoración de girasol">
+
+  <div class="container">
+    <header>
+      <h1>I 😺 you</h1>
+      <nav>
+        <ul>
+          <li><a href="index.html" tabindex="0">Home</a></li>
+          <li><a href="thoughts.html" tabindex="0" class="active">Thoughts</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <div class="thoughts-header">
+        <h2>01 de agosto</h2>
+        <p>Feliz día de la novia, mi futura noviecita 🤎</p>
+      </div>
+
+      <article class="poem-card">
+        <h3> Desde que te conocí </h3>
+        <div class="poem-content">
+          Desde que comenzamos a hablar de temas que solo nosotros dos entendemos,
+          desde que me hiciste reír con tu forma de actuar y me demostraste una forma
+          mucho más madura de ver las cosas. 🤎
+
+          Desde ese día, comprendí que hace mucho tiempo te estaba esperando 🤎,
+          que hace mucho tiempo te estaba buscando, y que eres la pieza que me faltaba. 🌻
+
+          Eres el tornillo 🔩 que me hacía falta para que todo encajara bien, los cables que me hacían falta para conectar ⚡ todo bien.
+
+          Tengo muy definido que sos la única con la que quiero pasar el resto de mi vida, hasta hacernos viejitos juntos, sos con la única que quiero compartir mis días 🌅 y mis noches. 🌃
+
+          Quiero estar a tu lado apoyándote en todas las metas que querés cumplir, sin llegar a ser un estorbo, sino una compañía.
+
+          Te quiero conmigo 🦆da la vida, juntitos 4ever.
+
+          Con vos he llenado mi vida de recuerdos, aún así sean pequeños, aún así nos veamos poquito tiempo, tenerte a mi lado es muy importante para mí. Espero que podamos seguir creando recuerdos juntos, y que cada vez sean más grandes y más bonitos. 🦦
+
+          Te amo princesa mía, me ayudas mucho día con día. 🤎🦦
+        </div>
+        <div class="poem-meta">Con vos para siempre, si no, mejor nada</div>
+      </article>
+    
+    <footer>
+      <!-- Pie de página vacío -->
+    </footer>
+  </div>
+
+  <!-- Reproductor de música -->
+  <div class="music-player">
+    <div class="music-controls">
+      <button class="music-btn" id="playBtn">
+        <i class="fas fa-play"></i>
+      </button>
+    </div>
+    <div class="song-info">
+      <div class="song-title">Play me!</div>
+      <div class="song-artist"></div>
+    </div>
+    <audio id="bgMusic" loop>
+      
+      <source src="SpringSnow.mp3" type="audio/mpeg">
+      Tu navegador no soporta el elemento de audio.
+    </audio>
+  </div>
+
+  <script>
+    
+    const playBtn = document.getElementById('playBtn');
+    const bgMusic = document.getElementById('bgMusic');
+    let isPlaying = false;
+
+    
+    function togglePlay() {
+      if (isPlaying) {
+        bgMusic.pause();
+        playBtn.innerHTML = '<i class="fas fa-play"></i>';
+      } else {
+        bgMusic.play();
+        playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+      }
+      isPlaying = !isPlaying;
+    }
+
+    
+    playBtn.addEventListener('click', togglePlay);
+
+    
+    document.addEventListener('DOMContentLoaded', function() {
+      
+    });
+  </script>
+</body>
+</html>
